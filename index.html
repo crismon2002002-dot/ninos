@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Niños">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fff8ef">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Celia y Pedro</title>
+<style>
+:root{--bg:#fff8ef;--card:#fff;--t:#2b2d42;--g:#7a7f99;--azul:#4f8ef7;--azul2:#e6f0ff;--rosa:#f26b8a;--rosa2:#ffe8ee;--sol:#ffc94d;--sol2:#fff4d6;--verde:#2bb673;--verde2:#e3f7ec;--rojo:#e5484d;--rojo2:#ffe9e9;--lila:#8b6cf0;--lila2:#efe9ff;--r:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--t);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Rounded","SF Pro Text",system-ui,sans-serif}
+header{padding:calc(env(safe-area-inset-top) + 12px) 18px 4px;max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header .t{flex:1}
+header h1{margin:0;font-size:24px;letter-spacing:-.01em}
+header h1 .c{color:var(--rosa)} header h1 .p{color:var(--azul)}
+header .upd{font-size:12.5px;color:var(--g)}
+main{max-width:620px;margin:0 auto;padding:4px 14px calc(env(safe-area-inset-bottom) + 100px)}
+.view{display:none} .view.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+h2{font-size:21px;margin:12px 4px 10px}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--g);margin:20px 6px 8px}
+.card{background:var(--card);border-radius:var(--r);padding:14px 16px;margin:10px 0;box-shadow:0 2px 10px rgba(43,45,66,.06)}
+button{font:inherit;border:0;border-radius:14px;min-height:44px;padding:10px 16px;background:#f1efe9;color:var(--t);cursor:pointer}
+button:active{transform:scale(.97)}
+button.pri{background:var(--azul);color:#fff;font-weight:600}
+button.mini{min-height:36px;padding:6px 12px;font-size:14px}
+button.icon{min-width:44px;padding:6px;font-size:20px;background:transparent}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 2px 4px}
+.chip{border-radius:999px;padding:8px 14px;min-height:38px;font-size:15px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.chip.on{background:var(--t);color:#fff}
+.chip.c.on{background:var(--rosa)} .chip.p.on{background:var(--azul)}
+.muted{color:var(--g);font-size:14px}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;vertical-align:middle}
+.b-nuevo{background:var(--sol);color:#5a3e00}
+.b-c{background:var(--rosa2);color:#b8325a} .b-p{background:var(--azul2);color:#2b5cc4} .b-a{background:var(--lila2);color:#5b3fc4}
+.b-v{background:var(--verde2);color:#147a49} .b-d{background:var(--rojo2);color:#b42328} .b-e{background:var(--sol2);color:#8a6100}
+a{color:var(--azul);text-decoration:none}
+/* agenda */
+.dia{margin:14px 4px 6px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.dia.hoy{color:var(--rosa)}
+.ev{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-radius:16px;background:#fff;margin:6px 0;box-shadow:0 1px 6px rgba(43,45,66,.05);border-left:5px solid #ddd}
+.ev .h{min-width:46px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--g);font-size:15px}
+.ev .x{flex:1} .ev .ti{font-weight:600} .ev .lu{font-size:13px;color:var(--g)}
+.ev.partido{border-color:var(--verde);background:linear-gradient(90deg,var(--verde2),#fff 70%)}
+.ev.festivo{border-color:var(--sol);background:linear-gradient(90deg,var(--sol2),#fff 70%)}
+.ev.Celia{border-color:var(--rosa)} .ev.Pedro{border-color:var(--azul)} .ev.Ambos{border-color:var(--lila)}
+.ev.partido.Pedro{border-color:var(--verde)}
+/* notas */
+.nota{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #f2efe8}
+.nota:first-child{border-top:0}
+.nota .n{min-width:52px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.n.v{background:var(--verde2);color:#147a49} .n.a{background:var(--azul2);color:#2b5cc4} .n.e{background:var(--sol2);color:#8a6100} .n.d{background:var(--rojo2);color:#b42328}
+.nota .x{flex:1} .nota .as{font-weight:600} .nota .it{font-size:13px;color:var(--g)}
+.medias{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.media{background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 1px 6px rgba(43,45,66,.05)}
+.media b{font-size:22px;display:block}
+/* futbol */
+.next{background:linear-gradient(135deg,#2bb673,#1f9a5f);color:#fff;border-radius:24px;padding:18px;margin:10px 0;box-shadow:0 6px 18px rgba(43,182,115,.3)}
+.next .lab{font-size:12px;text-transform:uppercase;letter-spacing:.1em;opacity:.85}
+.next .vs{font-size:20px;font-weight:700;margin:8px 0 4px;line-height:1.25}
+.next .cu{font-size:17px;font-weight:600}
+.next a{color:#fff;text-decoration:underline}
+.pt{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #f2efe8;font-size:15px}
+.pt:first-child{border-top:0}
+.pt .f{min-width:62px;color:var(--g);font-size:13px}
+.pt .m{flex:1} .pt .r{font-weight:800;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{color:var(--g);font-weight:600;text-align:center;padding:6px 3px;font-size:12px}
+td{text-align:center;padding:7px 3px;border-top:1px solid #f2efe8;font-variant-numeric:tabular-nums}
+td.eq{text-align:left;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tr.yo td{background:var(--verde2);font-weight:700}
+/* deberes */
+.fi{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #f2efe8}
+.fi:first-child{border-top:0}
+.fi .ic{font-size:22px;line-height:1}
+.fi .x{flex:1;min-width:0} .fi .no{font-weight:600;word-break:break-word} .fi .me{font-size:13px;color:var(--g)}
+.tarea{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #f2efe8}
+.tarea:first-child{border-top:0}
+.tarea input[type=checkbox]{width:26px;height:26px;accent-color:var(--verde)}
+.tarea.hecha .tx{text-decoration:line-through;color:var(--g)}
+.tarea .tx{flex:1}
+.form{display:grid;gap:8px}
+.form .row{display:flex;gap:8px}
+input[type=text],input[type=date],input[type=password],select{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #e6e1d6;border-radius:14px;background:#fff;color:var(--t)}
+/* cole */
+.av{padding:12px 0;border-top:1px solid #f2efe8}
+.av:first-child{border-top:0}
+.av .ti{font-weight:600} .av .me{font-size:13px;color:var(--g);margin-top:2px} .av .re{font-size:14.5px;margin-top:3px}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #f0ebe0;padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);display:flex;z-index:5}
+nav button{flex:1;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;color:var(--g);padding:4px 2px;min-height:54px;border-radius:14px}
+nav button span{font-size:22px;line-height:1.1}
+nav button.on{background:var(--sol2);color:var(--t);font-weight:600}
+/* lock */
+#lock{max-width:440px;margin:12vh auto 0;padding:0 20px;text-align:center}
+#lock .em{font-size:64px}
+#lock h1{font-size:26px;margin:8px 0}
+.err{color:var(--rojo);font-size:14px;min-height:20px;margin-top:8px}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 86px);background:var(--t);color:#fff;padding:11px 16px;border-radius:14px;font-size:14.5px;display:none;z-index:20}
+</style>
+</head>
+<body>
+<section id="lock" class="hidden">
+  <div class="em">🎒⚽</div>
+  <h1>Celia y Pedro</h1>
+  <p class="muted">Escribe la clave para ver las notas, los deberes y la agenda. Solo te la pediré una vez en este iPhone.</p>
+  <input id="claveIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Clave">
+  <button class="pri" id="claveBtn" style="width:100%;margin-top:10px;min-height:52px">Entrar</button>
+  <div class="err" id="claveErr"></div>
+</section>
+
+<div id="app" class="hidden">
+<header>
+  <div class="t"><h1><span class="c">Celia</span> y <span class="p">Pedro</span></h1><div class="upd" id="upd"></div></div>
+  <button class="icon" id="recargar" aria-label="Actualizar">↻</button>
+</header>
+<main>
+  <section class="view on" id="v-agenda">
+    <div class="chips" id="agFiltro"></div>
+    <div id="agLista"></div>
+    <p style="text-align:center"><button class="mini" id="agMas">Ver más días</button></p>
+  </section>
+
+  <section class="view" id="v-notas">
+    <div class="chips" id="noNino"></div>
+    <h3>Últimas notas</h3>
+    <div class="card" id="noUltimas"></div>
+    <h3>Media simple por asignatura · 1.ª ev.</h3>
+    <div class="medias" id="noMedias"></div>
+    <h3>Evaluación inicial</h3>
+    <div class="card" id="noInicial"></div>
+    <p class="muted" style="margin:10px 6px">Notas de Clickedu. Se revisan cada mañana.</p>
+  </section>
+
+  <section class="view" id="v-futbol">
+    <div id="fuNext"></div>
+    <h3>Próximos partidos</h3>
+    <div class="card" id="fuProx"></div>
+    <h3>Resultados</h3>
+    <div class="card" id="fuRes"></div>
+    <h3>Clasificación</h3>
+    <div class="card" style="padding:8px 8px"><table id="fuTabla"></table></div>
+    <p class="muted" style="margin:10px 6px" id="fuNota"></p>
+  </section>
+
+  <section class="view" id="v-deberes">
+    <h3>Subido al Drive de clase</h3>
+    <div class="chips" id="drFiltro"></div>
+    <div class="card" id="drLista"></div>
+    <p class="muted" style="margin:10px 6px">Drive «El amor todo lo cura» · 2.º de Primaria. Es común para Celia y Pedro. <a id="drLink" href="#" target="_blank" rel="noopener">Abrir carpeta</a></p>
+    <h3>Mis apuntes</h3>
+    <div class="card">
+      <div class="form">
+        <input type="text" id="deTexto" placeholder="Ej.: Ficha de mates página 23">
+        <div class="row">
+          <select id="deNino"><option>Pedro</option><option>Celia</option><option>Los dos</option></select>
+          <input type="date" id="deFecha" aria-label="Para el día">
+        </div>
+        <button class="pri" id="deAdd">Añadir</button>
+      </div>
+    </div>
+    <div class="card" id="deLista"></div>
+  </section>
+
+  <section class="view" id="v-cole">
+    <h3>Avisos del cole</h3>
+    <div class="card" id="coLista"></div>
+    <p class="muted" style="text-align:center;margin-top:20px"><button class="mini" id="salir">Cambiar clave</button></p>
+  </section>
+</main>
+<nav id="nav">
+  <button data-v="agenda" class="on"><span>📅</span>Agenda</button>
+  <button data-v="notas"><span>⭐</span>Notas</button>
+  <button data-v="futbol"><span>⚽</span>Fútbol</button>
+  <button data-v="deberes"><span>✏️</span>Deberes</button>
+  <button data-v="cole"><span>🏫</span>Cole</button>
+</nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var KCLAVE='ninos.clave', KENC='ninos.enc', KDEB='ninos.deberes', KVISTO='ninos.visto';
+var $=function(i){return document.getElementById(i);};
+function el(t,c,x){var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;}
+function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v);}catch(e){} return null; }
+function toast(m){var t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(function(){t.style.display='none';},2500);}
+var D=null, agDias=21, agQuien='Todos', noQuien='Pedro', drAsig='Todas';
+
+// ---------- descifrado ----------
+function b64(s){ var b=atob(s), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+var keyCache={};
+function descifrar(enc, clave){
+  var ck=enc.salt+'|'+clave;
+  var kp = keyCache[ck] ? Promise.resolve(keyCache[ck]) :
+    crypto.subtle.importKey('raw', new TextEncoder().encode(clave), 'PBKDF2', false, ['deriveKey']).then(function(base){
+      return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(enc.salt), iterations:enc.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+    }).then(function(k){ keyCache[ck]=k; return k; });
+  return kp.then(function(k){ return crypto.subtle.decrypt({name:'AES-GCM', iv:b64(enc.iv)}, k, b64(enc.ct)); })
+    .then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); });
+}
+function cargar(silencio){
+  var clave=ls(KCLAVE); if(!clave){ bloquear(); return Promise.resolve(); }
+  return fetch('data.enc?t='+Date.now(), {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http'); return r.text(); })
+    .then(function(t){ var enc=JSON.parse(t); return descifrar(enc, clave).then(function(d){ ls(KENC,t); return d; }); })
+    .catch(function(e){
+      if(e && e.name==='OperationError'){ throw e; }
+      var t=ls(KENC); if(!t) throw e; if(!silencio) toast('Sin conexión: muestro lo último guardado');
+      return descifrar(JSON.parse(t), clave);
+    })
+    .then(function(d){ D=d; pintar(); })
+    .catch(function(e){ if(e && e.name==='OperationError'){ ls(KCLAVE,null); bloquear('La clave guardada ya no sirve. Escríbela de nuevo.'); } else if(!silencio) toast('No he podido cargar los datos'); });
+}
+function bloquear(msg){ $('app').classList.add('hidden'); $('lock').classList.remove('hidden'); $('claveErr').textContent=msg||''; }
+$('claveBtn').onclick=function(){
+  var c=$('claveIn').value.trim(); if(!c) return; $('claveErr').textContent='Comprobando…'; $('claveBtn').disabled=true;
+  fetch('data.enc?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+    return descifrar(JSON.parse(t), c).then(function(d){ ls(KCLAVE,c); ls(KENC,t); $('claveIn').value=''; D=d; $('lock').classList.add('hidden'); $('app').classList.remove('hidden'); pintar(); });
+  }).catch(function(e){ $('claveErr').textContent = (e && e.name==='OperationError') ? 'Clave incorrecta.' : 'No he podido conectar. Inténtalo de nuevo.'; })
+  .then(function(){ $('claveBtn').disabled=false; });
+};
+$('claveIn').addEventListener('keydown',function(e){ if(e.key==='Enter') $('claveBtn').click(); });
+
+// ---------- utilidades de fecha ----------
+function hoyISO(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function deIso(s){ var p=s.split('-'); return new Date(+p[0],p[1]-1,+p[2]); }
+function sumaDias(s,n){ var d=deIso(s); d.setDate(d.getDate()+n); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function largo(s){ return deIso(s).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}); }
+function corto(s){ return deIso(s).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}); }
+function dm(s){ return deIso(s).toLocaleDateString('es-ES',{day:'numeric',month:'short'}); }
+function diasDesde(s){ return Math.round((deIso(hoyISO())-deIso(s))/86400000); }
+function nombreDia(s){ var n=-diasDesde(s); return n===0?'Hoy':n===1?'Mañana':''; }
+function bonito(eq){ return eq.replace(/\s+/g,' ').toLowerCase().replace(/(^|[\s.\/(«"-])([a-záéíóúñ])/g,function(m,a,b){return a+b.toUpperCase();}).replace(/C\.d\.e?\.?/gi,function(m){return m.toUpperCase();}).replace(/"([A-Z])"/gi,function(m,x){return '«'+x.toUpperCase()+'»';}).replace(/^Cd\./,'CD ').replace(/\bS\.d\./i,'SD').replace(/\bE\.d\.m\./i,'EDM').replace(/\bC\.f\./i,'CF').replace(/F\.s\b/i,'FS'); }
+var YO='C.D. AMISTAD SNIACE / STEFANO "C"';
+function yo(){ return (D&&D.futbol&&D.futbol.equipo)||YO; }
+
+// ---------- pintar ----------
+function pintar(){
+  if(!D) return;
+  var a=D.actualizado? new Date(D.actualizado) : null;
+  $('upd').textContent = a ? 'Actualizado: '+a.toLocaleDateString('es-ES',{day:'numeric',month:'short'})+', '+a.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}) : '';
+  pintaAgenda(); pintaNotas(); pintaFutbol(); pintaDeberes(); pintaCole();
+}
+function chips(cont, opts, val, fn, cls){
+  var h=$(cont); h.innerHTML='';
+  opts.forEach(function(o){ var b=el('button','chip'+(cls&&cls[o]?' '+cls[o]:'')+(o===val?' on':''),o); b.onclick=function(){fn(o);}; h.appendChild(b); });
+}
+// Agenda
+function pintaAgenda(){
+  chips('agFiltro',['Todos','Celia','Pedro'],agQuien,function(o){agQuien=o;pintaAgenda();},{Celia:'c',Pedro:'p'});
+  var h=$('agLista'); h.innerHTML=''; var hoy=hoyISO(), fin=sumaDias(hoy,agDias), ult='';
+  var evs=(D.agenda||[]).filter(function(e){ return e.fecha>=hoy && e.fecha<=fin && (agQuien==='Todos' || e.quien===agQuien || e.quien==='Ambos' || e.quien===''); });
+  if(!evs.length){ h.appendChild(el('div','card muted','No hay nada apuntado en estos días.')); }
+  evs.forEach(function(e){
+    if(e.fecha!==ult){ ult=e.fecha; var nd=nombreDia(e.fecha); var dv=el('div','dia'+(nd==='Hoy'?' hoy':''), (nd? nd+' · ':'')+largo(e.fecha)); h.appendChild(dv); }
+    var c=el('div','ev '+(e.tipo||'')+' '+(e.quien||''));
+    c.appendChild(el('div','h', e.hora || (e.tipo==='festivo'?'🎉':'—')));
+    var x=el('div','x'); var ti=el('div','ti',(e.tipo==='partido'?'⚽ ':'')+e.titulo);
+    if(e.quien && e.tipo!=='festivo'){ var b=el('span','badge '+(e.quien==='Celia'?'b-c':e.quien==='Pedro'?'b-p':'b-a'), e.quien==='Ambos'?'Los dos':e.quien); b.style.marginLeft='6px'; ti.appendChild(b); }
+    x.appendChild(ti); if(e.lugar) x.appendChild(el('div','lu','📍 '+e.lugar));
+    if(e.tipo==='partido' && !e.hora) x.appendChild(el('div','lu','Hora por confirmar'));
+    c.appendChild(x); h.appendChild(c);
+  });
+  var max=(D.agenda||[]).reduce(function(m,e){return e.fecha>m?e.fecha:m;},'');
+  $('agMas').classList.toggle('hidden', !max || max<=fin);
+}
+$('agMas').onclick=function(){ agDias+=21; pintaAgenda(); };
+// Notas
+function claseNota(n){ return n>=9?'v':n>=7?'a':n>=5?'e':'d'; }
+function fmtNota(n){ return (Math.round(n*100)/100).toString().replace('.',','); }
+function pintaNotas(){
+  chips('noNino',['Pedro','Celia'],noQuien,function(o){noQuien=o;pintaNotas();},{Celia:'c',Pedro:'p'});
+  var ns=((D.notas||{})[noQuien]||[]);
+  var ev=ns.filter(function(n){return n.eval!=='Inicial';}), ini=ns.filter(function(n){return n.eval==='Inicial';});
+  var u=$('noUltimas'); u.innerHTML='';
+  ev.slice(0,8).forEach(function(n){ u.appendChild(filaNota(n,true)); });
+  if(!ev.length) u.appendChild(el('div','muted','Todavía no hay notas.'));
+  var m=$('noMedias'); m.innerHTML=''; var por={};
+  ev.forEach(function(n){ (por[n.asig]=por[n.asig]||[]).push(n.nota); });
+  Object.keys(por).sort().forEach(function(a){ var v=por[a], med=v.reduce(function(s,x){return s+x;},0)/v.length;
+    var c=el('div','media'); c.appendChild(el('div','muted',a)); var b=el('b',null,fmtNota(Math.round(med*10)/10)); b.style.color=({v:'#147a49',a:'#2b5cc4',e:'#8a6100',d:'#b42328'})[claseNota(med)]; c.appendChild(b);
+    c.appendChild(el('div','muted',v.length+(v.length===1?' nota':' notas'))); m.appendChild(c); });
+  var i=$('noInicial'); i.innerHTML=''; ini.sort(function(a,b){return a.asig.localeCompare(b.asig);}).forEach(function(n){ i.appendChild(filaNota(n,false)); });
+}
+function filaNota(n,conFecha){
+  var r=el('div','nota'); var b=el('div','n '+claseNota(n.nota),fmtNota(n.nota)); r.appendChild(b);
+  var x=el('div','x'); var as=el('div','as',n.asig); if(conFecha && n.fecha && diasDesde(n.fecha)<=7){ var nb=el('span','badge b-nuevo','Nuevo'); nb.style.marginLeft='6px'; as.appendChild(nb); }
+  x.appendChild(as); x.appendChild(el('div','it',(n.item==='Evaluación inicial'?'':n.item+(conFecha&&n.fecha?' · ':''))+(conFecha&&n.fecha?dm(n.fecha):''))); r.appendChild(x); return r;
+}
+// Fútbol
+function pintaFutbol(){
+  var f=D.futbol||{}, ps=f.partidos||[], hoy=hoyISO();
+  var prox=ps.filter(function(p){return p.gl==null && (p.fecha||'')>=hoy;}), res=ps.filter(function(p){return p.gl!=null;}).reverse();
+  var n=$('fuNext'); n.innerHTML='';
+  if(prox[0]){ var p=prox[0], casa=p.local===yo(); var c=el('div','next');
+    c.appendChild(el('div','lab','Próximo partido · Jornada '+p.j+(casa?' · en casa':' · fuera')));
+    c.appendChild(el('div','vs',bonito(p.local)+'  –  '+bonito(p.visitante)));
+    var nd=nombreDia(p.fecha); c.appendChild(el('div','cu',(nd?nd+', ':'')+largo(p.fecha)+' · '+(p.hora||'hora por confirmar')));
+    if(p.campo){ var l=el('div',null); l.style.marginTop='6px'; var a=el('a',null,'📍 '+p.campo); a.href='https://maps.apple.com/?q='+encodeURIComponent(p.campo+', Cantabria'); a.target='_blank'; l.appendChild(a); c.appendChild(l); }
+    n.appendChild(c); }
+  var h=$('fuProx'); h.innerHTML=''; prox.slice(1,7).forEach(function(p){ h.appendChild(filaPartido(p)); }); if(prox.length<2) h.appendChild(el('div','muted','Sin más partidos publicados.'));
+  var r=$('fuRes'); r.innerHTML=''; res.forEach(function(p){ r.appendChild(filaPartido(p)); }); if(!res.length) r.appendChild(el('div','muted','Aún no hay resultados.'));
+  var t=$('fuTabla'); t.innerHTML='<tr><th>#</th><th style="text-align:left">Equipo</th><th>Pts</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th></tr>';
+  (f.clasificacion||[]).forEach(function(c){ var tr=el('tr',c.equipo===yo()?'yo':''); [c.pos,bonito(c.equipo),c.pts,c.pj,c.g,c.e,c.p,c.gf,c.gc].forEach(function(v,i){ var td=el('td',i===1?'eq':'',String(v)); tr.appendChild(td); }); t.appendChild(tr); });
+  $('fuNota').innerHTML=''; $('fuNota').appendChild(document.createTextNode((f.competicion||'')+'. Clasificación calculada con los resultados oficiales. '));
+  if(f.web){ var a=el('a',null,'Ver en la Federación'); a.href=f.web; a.target='_blank'; a.rel='noopener'; $('fuNota').appendChild(a); }
+}
+function filaPartido(p){
+  var r=el('div','pt'); r.appendChild(el('div','f',corto(p.fecha)+(p.hora?'\n'+p.hora:'')));
+  r.querySelector('.f').style.whiteSpace='pre-line';
+  var casa=p.local===yo(), rival=bonito(casa?p.visitante:p.local);
+  var m=el('div','m'); m.appendChild(el('div',null,(casa?'🏠 vs ':'🚌 en ')+rival)); if(p.campo) m.appendChild(el('div','muted',p.campo)); r.appendChild(m);
+  if(p.gl!=null){ var nos=casa?p.gl:p.gv, ellos=casa?p.gv:p.gl; var b=el('span','badge '+(nos>ellos?'b-v':nos<ellos?'b-d':'b-e'),nos>ellos?'G':nos<ellos?'P':'E');
+    var s=el('div','r',p.gl+'-'+p.gv+' '); s.appendChild(b); r.appendChild(s); }
+  return r;
+}
+// Deberes
+function deberesLocales(){ try{ return JSON.parse(ls(KDEB)||'[]'); }catch(e){ return []; } }
+function guardaDeberes(a){ ls(KDEB, JSON.stringify(a)); }
+$('deFecha').value=sumaDias(hoyISO(),1);
+$('deAdd').onclick=function(){ var t=$('deTexto').value.trim(); if(!t) return; var a=deberesLocales(); a.push({id:Date.now().toString(36),texto:t,nino:$('deNino').value,fecha:$('deFecha').value,hecho:false}); guardaDeberes(a); $('deTexto').value=''; pintaDeberes(); toast('Apuntado'); };
+function pintaDeberes(){
+  var h=$('deLista'); h.innerHTML=''; var a=deberesLocales().sort(function(x,y){ return (x.hecho-y.hecho) || (x.fecha||'').localeCompare(y.fecha||''); });
+  if(!a.length) h.appendChild(el('div','muted','Apunta aquí lo que manden en clase.'));
+  a.forEach(function(d){ var r=el('div','tarea'+(d.hecho?' hecha':'')); var c=document.createElement('input'); c.type='checkbox'; c.checked=d.hecho;
+    c.onchange=function(){ var all=deberesLocales(); all.forEach(function(x){ if(x.id===d.id) x.hecho=c.checked; }); guardaDeberes(all); pintaDeberes(); };
+    r.appendChild(c); var x=el('div','tx'); x.appendChild(el('div',null,d.texto)); var me=el('div','muted');
+    var b=el('span','badge '+(d.nino==='Celia'?'b-c':d.nino==='Pedro'?'b-p':'b-a'),d.nino); me.appendChild(b); if(d.fecha) me.appendChild(document.createTextNode('  para el '+corto(d.fecha))); x.appendChild(me); r.appendChild(x);
+    var del=el('button','icon','×'); del.setAttribute('aria-label','Borrar'); del.onclick=function(){ if(confirm('¿Borrar este apunte?')){ guardaDeberes(deberesLocales().filter(function(y){return y.id!==d.id;})); pintaDeberes(); } }; r.appendChild(del);
+    h.appendChild(r); });
+  var fs=D.deberes||[], asigs=['Todas'].concat(Array.from(new Set(fs.map(function(f){return f.asig;}))).sort());
+  var nuevos=fs.filter(function(f){return f.nuevo;}).length;
+  chips('drFiltro',asigs.map(function(a){ return a; }),drAsig,function(o){drAsig=o;pintaDeberes();});
+  var l=$('drLista'); l.innerHTML=''; var lista=fs.filter(function(f){return drAsig==='Todas'||f.asig===drAsig;});
+  if(nuevos && drAsig==='Todas'){ var hd=el('div','muted','✨ '+nuevos+(nuevos===1?' archivo nuevo':' archivos nuevos')+' en los últimos 7 días'); hd.style.marginBottom='4px'; l.appendChild(hd); }
+  lista.slice(0,60).forEach(function(f){ var r=el('div','fi'); r.appendChild(el('div','ic',/\.pdf$/i.test(f.nombre)?'📄':/\.(jpe?g|png)$/i.test(f.nombre)?'🖼️':'📎'));
+    var x=el('div','x'); var a=el('a','no',f.nombre.replace(/\.pdf$/i,'')); a.href=f.link; a.target='_blank'; a.rel='noopener'; x.appendChild(a);
+    if(f.nuevo){ var b=el('span','badge b-nuevo','Nuevo'); b.style.marginLeft='6px'; x.appendChild(b); }
+    x.appendChild(el('div','me',f.asig+(f.tema?' · '+f.tema:'')+' · '+dm(f.fecha))); r.appendChild(x); l.appendChild(r); });
+  if(lista.length>60) l.appendChild(el('div','muted','… y '+(lista.length-60)+' más en el Drive.'));
+  $('drLink').href=D.drive||'#';
+}
+// Cole
+function pintaCole(){
+  var h=$('coLista'); h.innerHTML=''; var av=(D.cole||{}).avisos||[];
+  if(!av.length) h.appendChild(el('div','muted','Sin avisos recientes.'));
+  av.forEach(function(a){ var r=el('div','av'); var ti=el('div','ti',a.titulo); var f=(a.fecha||'').slice(0,10);
+    if(f && diasDesde(f)<=3){ var b=el('span','badge b-nuevo','Nuevo'); b.style.marginLeft='6px'; ti.appendChild(b); }
+    r.appendChild(ti); r.appendChild(el('div','me',(f?corto(f):'')+(a.de?' · '+a.de:''))); if(a.resumen) r.appendChild(el('div','re',a.resumen)); h.appendChild(r); });
+}
+
+// ---------- navegación y arranque ----------
+$('nav').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+b.dataset.v);}); document.querySelectorAll('#nav button').forEach(function(x){x.classList.toggle('on',x===b);}); window.scrollTo(0,0); };
+$('recargar').onclick=function(){ cargar(false).then(function(){ if(D) toast('Al día ✓'); }); };
+$('salir').onclick=function(){ if(confirm('¿Borrar la clave guardada en este iPhone?')){ ls(KCLAVE,null); ls(KENC,null); D=null; bloquear(''); } };
+document.addEventListener('visibilitychange',function(){ if(!document.hidden && ls(KCLAVE)) cargar(true); });
+if(ls(KCLAVE)){ $('app').classList.remove('hidden'); var t=ls(KENC); if(t){ descifrar(JSON.parse(t), ls(KCLAVE)).then(function(d){ D=d; pintar(); }).catch(function(){}); } cargar(false); }
+else bloquear('');
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
