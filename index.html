@@ -174,6 +174,8 @@ nav button.on{background:var(--sol2);color:var(--t);font-weight:600}
   <section class="view" id="v-cole">
     <h3>Avisos del cole</h3>
     <div class="card" id="coLista"></div>
+    <h3>Nuevo en el Drive de clase</h3>
+    <div class="card" id="coDrive"></div>
     <p class="muted" style="text-align:center;margin-top:20px"><button class="mini" id="salir">Cambiar clave</button></p>
   </section>
 </main>
@@ -357,6 +359,10 @@ function pintaCole(){
   av.forEach(function(a){ var r=el('div','av'); var ti=el('div','ti',a.titulo); var f=(a.fecha||'').slice(0,10);
     if(f && diasDesde(f)<=3){ var b=el('span','badge b-nuevo','Nuevo'); b.style.marginLeft='6px'; ti.appendChild(b); }
     r.appendChild(ti); r.appendChild(el('div','me',(f?corto(f):'')+(a.de?' · '+a.de:''))); if(a.resumen) r.appendChild(el('div','re',a.resumen)); h.appendChild(r); });
+  var dv=$('coDrive'); dv.innerHTML=''; var nv=(D.deberes||[]).filter(function(f){return f.nuevo;});
+  if(!nv.length) dv.appendChild(el('div','muted','Nada nuevo esta semana.'));
+  nv.slice(0,6).forEach(function(f){ var r=el('div','fi'); r.appendChild(el('div','ic','📄')); var x=el('div','x'); var a=el('a','no',f.nombre.replace(/\.pdf$/i,'')); a.href=f.link; a.target='_blank'; a.rel='noopener'; x.appendChild(a); x.appendChild(el('div','me',f.asig+' · '+dm(f.fecha))); r.appendChild(x); dv.appendChild(r); });
+  if(nv.length>6){ var m=el('button','mini','Ver los '+nv.length+' en Deberes'); m.style.marginTop='8px'; m.onclick=function(){ document.querySelector('#nav button[data-v="deberes"]').click(); }; dv.appendChild(m); }
 }
 
 // ---------- navegación y arranque ----------
